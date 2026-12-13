@@ -1,19 +1,19 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	5.94.0
 %define		qtver		5.15.2
 %define		kaname		akonadi-calendar
 Summary:	Akonadi Calendar
 Summary(pl.UTF-8):	Kalendarz Akonadi
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	7907d682575b3f7d1cfd1908f22093cf
+# Source0-md5:	64c318a394f082978044174267a6996d
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel >= 5.11.1
@@ -22,7 +22,6 @@ BuildRequires:	cmake >= 3.20
 BuildRequires:	gettext-devel
 BuildRequires:	ka6-akonadi-contacts-devel >= %{kdeappsver}
 BuildRequires:	ka6-akonadi-devel >= %{kdeappsver}
-BuildRequires:	ka6-kcalutils-devel >= %{kdeappsver}
 BuildRequires:	ka6-kidentitymanagement-devel >= %{kdeappsver}
 BuildRequires:	ka6-kmailtransport-devel >= %{kdeappsver}
 BuildRequires:	ka6-messagelib-devel >= %{kdeappsver}
@@ -106,10 +105,10 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 /etc/xdg/autostart/org.kde.kalendarac.desktop
 %attr(755,root,root) %{_bindir}/kalendarac
-%{_libdir}/libKPim6AkonadiCalendar.so.*.*
-%ghost %{_libdir}/libKPim6AkonadiCalendar.so.6
-%ghost %{_libdir}/libKPim6AkonadiCalendarCore.so.6
-%{_libdir}/libKPim6AkonadiCalendarCore.so.*.*
+%{_libdir}/libKPim6AkonadiCalendar.so.*.*.*
+%ghost %{_libdir}/libKPim6AkonadiCalendar.so.6.9
+%ghost %{_libdir}/libKPim6AkonadiCalendarCore.so.6.9
+%{_libdir}/libKPim6AkonadiCalendarCore.so.*.*.*
 %{_libdir}/qt6/plugins/akonadi_serializer_kcalcore.so
 %dir %{_libdir}/qt6/plugins/kf6/org.kde.kcalendarcore.calendars
 %{_libdir}/qt6/plugins/kf6/org.kde.kcalendarcore.calendars/libakonadicalendarplugin.so
